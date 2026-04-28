@@ -1,0 +1,60 @@
+@page "{id?}"
+@model _392Final.Pages.UpdateModel
+@{
+    ViewData["Title"] = "Update Product";
+}
+
+<section class="card">
+    <h2>Select Product to Edit</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Products)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Price</td>
+                <td>@item.Category</td>
+                <td><a asp-page="/Update" asp-route-id="@item.Id">Edit</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>
+
+@if (Model.Input is not null)
+{
+    <section class="card">
+        <h2>Edit Form</h2>
+        <form method="post">
+            <input asp-for="Input.Id" type="hidden" />
+            <div class="grid">
+                <label>Name<input asp-for="Input.Name" /></label>
+                <label>Price<input asp-for="Input.Price" type="number" step="0.01" min="0" /></label>
+                <label>Category<input asp-for="Input.Category" /></label>
+                <label>In Stock
+                    <select asp-for="Input.InStock">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </label>
+                <label>Discount<input asp-for="Input.Discount" type="number" step="0.01" min="0" /></label>
+            </div>
+            <div class="row">
+                <button class="warn" type="submit">Update</button>
+                <a class="btn secondary" asp-page="/Index">Back</a>
+            </div>
+        </form>
+        @if (!string.IsNullOrWhiteSpace(Model.Message))
+        {
+            <div class="msg">@Model.Message</div>
+        }
+    </section>
+}

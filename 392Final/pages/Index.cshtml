@@ -1,0 +1,16 @@
+@page
+@model _392Final.Pages.IndexModel
+@{
+    ViewData["Title"] = "Product CRUD Home";
+}
+
+<section class="card">
+    <h2>Select a page</h2>
+    <p>Each operation has its own Razor Page with backend code-behind.</p>
+    <div class="links">
+        <a class="btn primary" asp-page="/Create">Create</a>
+        <a class="btn secondary" asp-page="/Read">Read</a>
+        <a class="btn warn" asp-page="/Update">Update</a>
+        <a class="btn danger" asp-page="/Delete">Delete</a>
+    </div>
+</section>

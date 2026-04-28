@@ -1,0 +1,43 @@
+@page
+@model _392Final.Pages.DeleteModel
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<section class="card">
+    <h2>Delete Product</h2>
+    <form method="get" class="row">
+        <button class="secondary" type="submit">Refresh</button>
+        <a class="btn secondary" asp-page="/Index">Back</a>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Products)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Price</td>
+                <td>@item.Category</td>
+                <td>
+                    <form method="post">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button class="danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if (!string.IsNullOrWhiteSpace(Model.Message))
+    {
+        <div class="msg">@Model.Message</div>
+    }
+</section>

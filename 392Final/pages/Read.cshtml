@@ -1,0 +1,47 @@
+@page
+@model _392Final.Pages.ReadModel
+@{
+    ViewData["Title"] = "Read Products";
+}
+
+<section class="card">
+    <h2>Read Products</h2>
+    <form method="get" class="row">
+        <button class="secondary" type="submit">Refresh</button>
+        <a class="btn secondary" asp-page="/Index">Back</a>
+    </form>
+    @if (!string.IsNullOrWhiteSpace(Model.Message))
+    {
+        <div class="msg">@Model.Message</div>
+    }
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>In Stock</th>
+                <th>Discount</th>
+            </tr>
+        </thead>
+        <tbody>
+        @if (Model.Products.Count == 0)
+        {
+            <tr><td colspan="5">No products found.</td></tr>
+        }
+        else
+        {
+            @foreach (var item in Model.Products)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Price</td>
+                    <td>@item.Category</td>
+                    <td>@(item.InStock ? "Yes" : "No")</td>
+                    <td>@(item.Discount.HasValue ? item.Discount + "%" : "-")</td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+</section>
